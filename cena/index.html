@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cena per due</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Italiana&family=Cormorant+Garamond:ital,wght@0,500;1,400;1,500&family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#4a0e1e;--deep:#370914;--ink:#f7efe8;--soft:#d9c3c3;--acc:#f3a5b6;--line:rgba(247,239,232,.18)}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Gowun Batang","Nanum Myeongjo",serif;overflow-x:clip}
+main{max-width:560px;margin:0 auto;padding:0 max(22px,env(safe-area-inset-left,0px)) 56px}
+header{text-align:center;padding-top:clamp(20px,6vw,48px)}
+header svg{width:min(100%,380px);height:auto;display:block;margin:0 auto}
+h1{font:400 clamp(40px,12vw,56px)/1.05 Italiana,"Cormorant Garamond",serif;margin:8px 0 6px;letter-spacing:.02em}
+.date{font:italic 500 19px/1.3 "Cormorant Garamond",serif;color:var(--soft);margin:0}
+.lead{margin:18px auto 0;max-width:30em;color:var(--soft);font-size:15px}
+section{padding:34px 0 0;text-align:center}
+.orn{display:block;margin:34px auto 0;width:120px;height:14px}
+.num{font:400 18px/1 Italiana,serif;color:var(--acc);letter-spacing:.12em}
+h2{font:400 clamp(28px,8vw,36px)/1.1 Italiana,serif;margin:8px 0 6px}
+.ko{font-weight:700;font-size:17px;margin:0}
+.it{font:italic 400 18px/1.35 "Cormorant Garamond",serif;color:var(--soft);margin:4px 0 0}
+.trio{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:14px}
+.trio li{padding:14px 10px;border-top:1px solid var(--line)}
+.trio li:last-child{border-bottom:1px solid var(--line)}
+.trio b{display:block;font:400 22px/1.2 Italiana,serif;margin-bottom:2px}
+.trio span{font-size:15px}
+.inter{margin-top:34px;padding:22px 16px;background:var(--deep);border-radius:2px}
+.inter .num{color:var(--soft)}
+.perla h2{font-size:clamp(36px,11vw,48px)}
+.seal{margin:16px auto 0;display:grid;place-items:center;width:100%;max-width:340px;min-height:150px;border:1px solid var(--line);background:var(--deep);color:var(--ink);font:inherit;cursor:pointer;border-radius:2px;padding:20px}
+.seal:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.seal svg{width:46px;height:46px}
+.seal small{display:block;color:var(--soft);font-size:14px;margin-top:8px}
+.open{display:none}
+.revealed .seal{display:none}
+.revealed .open{display:block;animation:up .9s ease both}
+.open h2{color:var(--acc)}
+@keyframes up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+footer{text-align:center;margin-top:48px;padding-top:24px;border-top:1px solid var(--line);color:var(--soft);font:italic 400 18px/1.4 "Cormorant Garamond",serif}
+@media(prefers-reduced-motion:reduce){.revealed .open{animation:none}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<svg viewBox="0 0 400 270" role="img" aria-label="A plate with a pearl">
+<defs>
+<radialGradient id="pl" cx=".4" cy=".35" r=".75"><stop offset="0" stop-color="#fffaf5"/><stop offset="1" stop-color="#e6d8d2"/></radialGradient>
+<radialGradient id="rim" cx=".6" cy=".65" r=".7"><stop offset="0" stop-color="#fbf4ef"/><stop offset="1" stop-color="#eadcd5"/></radialGradient>
+<radialGradient id="pe" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#f4e9ec"/><stop offset="1" stop-color="#c9b3bd"/></radialGradient>
+<linearGradient id="mt" x1="0" x2="1"><stop offset="0" stop-color="#e9e1dc"/><stop offset="1" stop-color="#b9aaa6"/></linearGradient>
+</defs>
+<ellipse cx="208" cy="146" rx="118" ry="112" fill="#2a0610" opacity=".55"/>
+<circle cx="200" cy="135" r="112" fill="url(#pl)"/>
+<circle cx="200" cy="135" r="80" fill="url(#rim)" stroke="#dccbc4" stroke-width="1.5"/>
+<path d="M118 92a96 96 0 0 1 64-50" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".9"/>
+<path d="M162 170c18-22 44-30 66-26-14 6-24 14-30 26-10 4-24 4-36 0z" fill="#3f6b3a"/>
+<path d="M164 170c20-14 42-22 62-25" stroke="#7ea36f" stroke-width="1.6" fill="none"/>
+<path d="M222 104c6 10 4 22-6 28" stroke="#f3a5b6" stroke-width="3" fill="none" stroke-linecap="round" opacity=".7"/>
+<ellipse cx="204" cy="152" rx="20" ry="6" fill="#bfa9a8" opacity=".55"/>
+<circle cx="200" cy="134" r="20" fill="url(#pe)"/>
+<ellipse cx="193" cy="126" rx="6" ry="4" fill="#fff" opacity=".95"/>
+<g fill="url(#mt)">
+<path d="M52 40h4v44c0 8-3 12-6 14v120c0 5-8 5-8 0V98c-3-2-6-6-6-14V40h4v40h2V40h4v40h2V40h4z"/>
+<path d="M352 38c10 8 14 30 12 58-1 8-4 10-8 10v112c0 5-8 5-8 0V40c0-2 2-3 4-2z"/>
+</g>
+</svg>
+<h1>Cena per Due</h1>
+<p class="date">sabato, 12 dicembre 2026</p>
+</header>
+
+<section>
+<span class="num">BENVENUTO</span>
+<h2>Tre Piccoli Saluti</h2>
+<ul class="trio">
+<li><b>Crostatina</b><span>토마토 · 루꼴라 · 리코타 타르트</span></li>
+<li><b>Nuvola di Gorgonzola</b><span>고르곤졸라 무스와 감자 무스, 파르미지아노 레지아노 칩</span></li>
+<li><b>Margherita in un Boccone</b><span>마르게리따 볼</span></li>
+</ul>
+</section>
+
+<div id="courses"></div>
+
+<section id="sorpresa">
+<svg class="orn" viewBox="0 0 120 14" aria-hidden="true"><path d="M0 7h48M72 7h48" stroke="#d9c3c3" stroke-opacity=".5"/><circle cx="60" cy="7" r="4" fill="#f7efe8"/></svg>
+<span class="num">ULTIMO</span>
+<button class="seal" id="seal" type="button" aria-expanded="false">
+<span>
+<svg viewBox="0 0 46 46" aria-hidden="true"><rect x="4" y="11" width="38" height="26" rx="2" fill="none" stroke="#f7efe8" stroke-width="1.5"/><path d="M4 13l19 14 19-14" fill="none" stroke="#f7efe8" stroke-width="1.5"/><circle cx="23" cy="27" r="6" fill="#c2304f"/><circle cx="23" cy="27" r="2.4" fill="#f3a5b6"/></svg>
+<b style="display:block;font:400 26px/1.2 Italiana,serif">Una Sorpresa</b>
+<small>da aprire alla fine</small>
+</span>
+</button>
+<div class="open" id="open">
+<h2>Tanti Auguri a Te</h2>
+<p class="it">torta di compleanno, fatta a mano</p>
+</div>
+</section>
+
+<footer>cucinato con amore, solo per te</footer>
+</main>
+<script>
+{
+const C=[
+ {n:"I",it:"Il Mare d'Inverno",ko:"광어 카르파쵸",d:"carpaccio di rombo"},
+ {n:"II",it:"Gigli del Mare",ko:"새우 비스크 질리",d:"gigli al bisque di gamberi"},
+ {n:"III",it:"Fuoco e Mare",ko:"태운 레몬과 홍합 육수를 곁들인 대삼치 스테이크",d:"sgombro reale, limone bruciato, brodo di cozze"},
+ {n:"IV",it:"Strati",ko:"소갈비 라구와 튀긴 항정살 라자냐",d:"lasagna al ragù di costine, maiale croccante"},
+ {n:"V",it:"Due Terre",ko:"소 안심과 양갈비",d:"filetto di manzo e costolette d'agnello"},
+ {n:"VI",it:"Conforto",ko:"양지 육수를 곁들인 리조또",d:"risotto al brodo di manzo"},
+ {i:1,n:"INTERMEZZO",it:"Passione",ko:"패션후르츠 소르베",d:"sorbetto al frutto della passione"},
+ {n:"VII",it:"La Perla",ko:"진주",d:"cioccolato bianco",p:1}
+];
+const orn='<svg class="orn" viewBox="0 0 120 14" aria-hidden="true"><path d="M0 7h48M72 7h48" stroke="#d9c3c3" stroke-opacity=".5"/><circle cx="60" cy="7" r="3" fill="none" stroke="#f3a5b6"/></svg>';
+document.getElementById('courses').innerHTML=C.map(c=>
+ (c.i?'':orn)+`<section class="${c.i?'inter':''}${c.p?' perla':''}"><span class="num">${c.n}</span><h2>${c.it}</h2><p class="ko">${c.ko}</p><p class="it">${c.d}</p></section>`).join('');
+const s=document.getElementById('sorpresa'),b=document.getElementById('seal');
+b.addEventListener('click',()=>{s.classList.add('revealed');b.setAttribute('aria-expanded','true')});
+}
+</script>
+</body>
+</html>
