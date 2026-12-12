@@ -57,11 +57,33 @@ footer{margin-top:52px;font:500 11px/1 "Bodoni Moda",serif;letter-spacing:.32em;
 @keyframes rise{from{opacity:0;transform:translateY(28px) rotate(-.6deg)}to{opacity:1;transform:none}}
 @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @keyframes crack{40%{transform:scale(1.12) rotate(8deg)}100%{transform:scale(.4) rotate(-20deg);opacity:0;height:0}}
+@media(min-width:700px) and (min-height:600px){
+ html,body{height:100vh;height:100dvh}
+ body{min-height:0;display:flex;overflow:hidden;padding:max(20px,env(safe-area-inset-top)) max(20px,env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left))}
+ .card{flex:1;max-width:none;margin:0;display:flex;align-items:center;overflow:hidden;padding:clamp(36px,4vh,56px) clamp(40px,5vw,80px)}
+ .in{width:100%}
+ .mono{margin-bottom:16px;width:54px;height:54px}
+ h1{margin:12px 0 10px}
+ .rule{margin:24px auto;width:200px}
+ .c{margin-bottom:20px}
+ .wel{margin-bottom:0}
+ .inter{padding:16px 0;margin:4px 0 22px}
+ .seal svg{width:80px;height:80px}
+ footer{margin-top:26px}
+}
+@media(min-width:700px) and (min-height:600px) and (orientation:landscape){
+ .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:1fr auto auto auto 1fr}
+ .head,.surp,footer{grid-column:1;padding-right:clamp(32px,4vw,64px)}
+ .head{grid-row:2}.surp{grid-row:3;margin:30px 0 0}footer{grid-row:4}
+ #menu{grid-column:2;grid-row:1/6;border-left:.5px solid var(--hair);padding-left:clamp(32px,4vw,64px)}
+ #menu .c:last-child{margin-bottom:0}
+ .r2{display:none}
+}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.c{opacity:1}}
 </style>
 </head>
 <body>
-<article class="card">
+<article class="card"><div class="in" id="in"><div class="head">
 <svg class="mono" viewBox="0 0 62 62" aria-hidden="true">
 <defs><radialGradient id="pe" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff"/><stop offset=".6" stop-color="#efe6e8"/><stop offset="1" stop-color="#bfaab3"/></radialGradient></defs>
 <circle cx="31" cy="31" r="29.5" fill="none" stroke="#7a1730" stroke-width=".8"/>
@@ -73,6 +95,9 @@ footer{margin-top:52px;font:500 11px/1 "Bodoni Moda",serif;letter-spacing:.32em;
 <h1>Cena per Due</h1>
 <p class="date">Sabato, 12 Dicembre 2026</p>
 <div class="rule"><i></i></div>
+<div id="wel"></div>
+<div class="rule r2"><i></i></div>
+</div>
 <div id="menu"></div>
 <div class="c surp" style="--d:10">
 <span class="n">ULTIMO</span>
@@ -94,7 +119,7 @@ footer{margin-top:52px;font:500 11px/1 "Bodoni Moda",serif;letter-spacing:.32em;
 </div>
 </div>
 <footer>Grazie</footer>
-</article>
+</div></article>
 <script>
 {
 const M=[
@@ -108,11 +133,21 @@ const M=[
  {n:"Intermezzo",h:"Passione",i:"sorbetto",k:"패션후르츠 소르베",x:1},
  {n:"VII",h:"Perla",i:"cioccolato bianco",k:"진주",p:1}
 ];
-document.getElementById('menu').innerHTML=M.map((m,j)=>
- `<div class="c${m.w?' wel':''}${m.x?' inter':''}${m.p?' perla':''}" style="--d:${j}"><span class="n">${m.n}</span><h2>${m.h}</h2><p class="ing">${m.i}</p><p class="ko">${m.k}</p></div>`
- +(m.w?'<div class="rule"><i></i></div>':'')).join('');
+const T=(m,j)=>`<div class="c${m.w?' wel':''}${m.x?' inter':''}${m.p?' perla':''}" style="--d:${j}"><span class="n">${m.n}</span><h2>${m.h}</h2><p class="ing">${m.i}</p><p class="ko">${m.k}</p></div>`;
+document.getElementById('wel').innerHTML=T(M[0],0);
+document.getElementById('menu').innerHTML=M.slice(1).map((m,j)=>T(m,j+1)).join('');
 const b=document.getElementById('seal');
 b.addEventListener('click',()=>{b.parentElement.classList.add('open');b.disabled=true});
+const card=document.querySelector('.card'),inn=document.getElementById('in'),mq=matchMedia('(min-width:700px) and (min-height:600px)');
+function fit(){
+ inn.style.zoom='';if(!mq.matches)return;
+ const cs=getComputedStyle(card),av=card.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom);
+ let lo=.35,hi=1.8;
+ for(let k=0;k<14;k++){const z=(lo+hi)/2;inn.style.zoom=z;inn.getBoundingClientRect().height<=av?lo=z:hi=z}
+ inn.style.zoom=lo;
+}
+fit();addEventListener('resize',fit);document.fonts&&document.fonts.ready.then(fit);
+b.addEventListener('click',()=>setTimeout(fit,460));
 }
 </script>
 </body>
